@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Marcelo Matos – Senior Full Stack Software Engineer, AI Engineering & AI Agents. Python, Java, .NET, React, Angular, GCP, Azure, AWS.">
+<meta property="og:title" content="Marcelo Matos – Senior Full Stack & AI Engineer">
+<meta property="og:description" content="6+ years building production systems and AI solutions. Python, Java, .NET, React, Angular, GCP, Azure, AWS.">
+<style>html{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Marcelo Matos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single readable column, left-aligned; hero with contact panel, RAG pipeline strip, dated experience timeline */
+:root{
+  --bg:#F5F6FA; --surface:#FFFFFF; --ink:#151A2E; --muted:#5A6178; --line:#DDE1EC;
+  --accent:#2F5BEA; --accent-soft:#E7EDFF; --signal:#0E9F6E;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1120; --surface:#161A2C; --ink:#E8EBF5; --muted:#9AA2BC; --line:#272D45;
+  --accent:#7C9BFF; --accent-soft:#1E2850; --signal:#34D399; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1120; --surface:#161A2C; --ink:#E8EBF5; --muted:#9AA2BC; --line:#272D45;
+  --accent:#7C9BFF; --accent-soft:#1E2850; --signal:#34D399; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:960px;margin:0 auto;padding-block:40px 64px;display:flex;flex-direction:column;gap:56px}
+#app[data-lang="en"] .pt, #app[data-lang="pt"] .en{display:none}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.lang button{font:600 .8rem var(--f-mono);border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.status{display:inline-flex;align-items:center;gap:8px;font:500 .85rem var(--f-mono);color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px color-mix(in srgb, var(--signal) 20%, transparent)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(2.6rem, 7vw, 4.6rem);font-weight:800;line-height:.95;letter-spacing:-.02em}
+.role{font-family:var(--f-display);font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:500;margin-top:14px;color:var(--ink)}
+.role b{color:var(--accent);font-weight:700}
+.lede{color:var(--muted);margin:16px 0 0;max-width:60ch}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0}
+.crow .k{font:500 .72rem var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.crow .v{font-weight:600;overflow-wrap:anywhere;user-select:all}
+.copy{font:500 .72rem var(--f-mono);border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:6px;padding:4px 8px;cursor:pointer;flex:none}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+.links{display:flex;gap:14px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line);font-weight:600}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stat{background:var(--surface);padding:18px}
+.stat .n{font-family:var(--f-display);font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.stat .l{color:var(--muted);font-size:.88rem;margin-top:6px}
+
+section{display:flex;flex-direction:column;gap:20px}
+.shead{display:flex;align-items:baseline;gap:14px}
+.shead h2{font-size:clamp(1.5rem,3.4vw,2rem);font-weight:700}
+.shead .rule{flex:1;height:1px;background:var(--line)}
+
+/* featured pipeline */
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.feature h3{font-size:1.3rem}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-mono);font-size:.82rem}
+.step{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;white-space:nowrap}
+.step.llm{background:var(--accent);color:#fff;border-color:var(--accent)}
+.arrow{color:var(--muted)}
+.feature ul{margin:0;padding-left:18px;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+
+/* experience */
+.job{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;padding-block:22px;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.when{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.5}
+.job h3{font-size:1.2rem;font-weight:700}
+.job .co{color:var(--accent)}
+.job .ctx{color:var(--muted);margin:4px 0 10px;font-size:.95rem}
+.job ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font:500 .74rem var(--f-mono);padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sk h3{font-size:1rem;margin-bottom:8px}
+.sk p{margin:0;color:var(--muted);font-size:.95rem}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.who{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.photo{width:132px;height:132px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--accent)}
+.rot{display:inline-block;color:var(--accent);font-weight:700;min-width:1ch}
+.rot.swap{animation:fadeup .35s ease}
+@keyframes fadeup{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tools{display:flex;gap:8px;align-items:center}
+.theme{font:600 .8rem var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 12px;cursor:pointer}
+.step{cursor:pointer;font:inherit;color:var(--ink);transition:transform .15s ease, border-color .15s ease}
+.step:hover{border-color:var(--accent);transform:translateY(-1px)}
+.step[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.step.llm{color:#fff}
+.explain{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem;min-height:3.2em}
+.explain b{font-family:var(--f-mono);font-size:.82rem;color:var(--accent);display:block;margin-bottom:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 .78rem var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.job{transition:opacity .25s ease}
+.job.dim{opacity:.28}
+.job .tag.hit{background:var(--accent);color:#fff}
+.job details{margin-top:8px}
+.job summary{cursor:pointer;font:600 .8rem var(--f-mono);color:var(--accent);list-style:none}
+.job summary::-webkit-details-marker{display:none}
+.job summary::before{content:"+ "}
+.job details[open] summary::before{content:"− "}
+.job details ul{margin-top:8px}
+.sk{transition:border-color .2s ease, transform .2s ease}
+.sk:hover{border-color:var(--accent);transform:translateY(-2px)}
+footer{color:var(--muted);font-size:.85rem;font-family:var(--f-mono);border-top:1px solid var(--line);padding-top:18px}
+
+@media (max-width:760px){
+  .photo{width:104px;height:104px}
+  .hero{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .job{grid-template-columns:1fr;gap:6px}
+  .skills,.two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1{animation:rise .6s ease both}
+  @keyframes rise{from{transform:translateY(8px)}to{transform:none}}
+}
+</style>
+</head>
+<body>
+
+
+<div id="app" data-lang="en">
+<div class="wrap">
+
+  <div class="bar">
+    <span class="status"><span class="dot"></span><span class="en">Open to work · available immediately</span><span class="pt">Disponível · início imediato</span></span>
+    <div class="tools">
+    <button class="theme" id="btn-theme" type="button" aria-label="Toggle theme">◐ <span class="en">Theme</span><span class="pt">Tema</span></button>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="btn-en" type="button" aria-pressed="true" data-l="en">EN</button>
+      <button id="btn-pt" type="button" aria-pressed="false" data-l="pt">PT</button>
+    </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="who">
+        <img class="photo" alt="Marcelo Matos" src="data:image/jpeg;base64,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">
+        <div>
+          <p class="eyebrow">Belo Horizonte, MG · Brazil · Remote</p>
+          <h1>Marcelo<br>Matos</h1>
+        </div>
+      </div>
+      <p class="role"><span class="en">Senior Full Stack Software Engineer · <b>AI Engineering &amp; AI Agents</b></span><span class="pt">Engenheiro de Software Full Stack Sênior · <b>Engenharia de IA e Agentes</b></span></p>
+      <p class="role" style="font-size:1.05rem;margin-top:6px"><span class="en">I build with </span><span class="pt">Eu construo com </span><span class="rot" id="rot">Python &amp; FastAPI</span></p>
+      <p class="lede en">6+ years building production backend systems, enterprise applications and AI solutions in fintech, AI, cybersecurity, CRM and crypto. Python, Java, .NET and Node.js on the backend; React, Next.js and Angular on the frontend; GCP, Azure and AWS in production. I own features end to end, from the first RFC to production support.</p>
+      <p class="lede pt">Mais de 6 anos construindo sistemas backend, aplicações corporativas e soluções de IA em produção nos segmentos de fintech, IA, cibersegurança, CRM e cripto. Python, Java, .NET e Node.js no backend; React, Next.js e Angular no frontend; GCP, Azure e AWS em produção. Atuo de ponta a ponta, do primeiro RFC à sustentação em produção.</p>
+    </div>
+    <aside class="contact" aria-label="Contact">
+      <div class="crow"><div><div class="k">Email</div><div class="v" id="v-email">marcelo.emboaba@gmail.com</div></div><button class="copy" type="button" data-copy="v-email"><span class="en">Copy</span><span class="pt">Copiar</span></button></div>
+      <div class="crow"><div><div class="k">WhatsApp</div><div class="v" id="v-phone">+55 31 97113-1301</div></div><button class="copy" type="button" data-copy="v-phone"><span class="en">Copy</span><span class="pt">Copiar</span></button></div>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/marcelo-matos-/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/marcelomatoss" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </aside>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="n">6+</div><div class="l en">years in software engineering</div><div class="l pt">anos em engenharia de software</div></div>
+    <div class="stat"><div class="n">3+</div><div class="l en">years focused on Python &amp; AI</div><div class="l pt">anos focado em Python e IA</div></div>
+    <div class="stat"><div class="n">3</div><div class="l en">clouds in production: GCP, Azure, AWS</div><div class="l pt">clouds em produção: GCP, Azure, AWS</div></div>
+    <div class="stat"><div class="n">EN · ES</div><div class="l en">advanced English, intermediate Spanish</div><div class="l pt">inglês avançado, espanhol intermediário</div></div>
+  </div>
+
+  <section aria-labelledby="h-feat">
+    <div class="shead"><h2 id="h-feat"><span class="en">Featured project</span><span class="pt">Projeto em destaque</span></h2><span class="rule"></span></div>
+    <div class="feature">
+      <div>
+        <p class="eyebrow">Konecty · 2022–2023</p>
+        <h3 class="en">A RAG assistant built from scratch and shipped to production</h3>
+        <h3 class="pt">Assistente com RAG construído do zero e colocado em produção</h3>
+      </div>
+      <div class="pipe" role="group" aria-label="RAG pipeline"><button type="button" class="step" id="st-documents" data-k="documents" aria-pressed="true"><span class="en">Documents</span><span class="pt">Documentos</span></button><span class="arrow">→</span><button type="button" class="step" id="st-chunking" data-k="chunking" aria-pressed="false"><span class="en">Chunking</span><span class="pt">Chunking</span></button><span class="arrow">→</span><button type="button" class="step" id="st-embeddings" data-k="embeddings" aria-pressed="false"><span class="en">Embeddings</span><span class="pt">Embeddings</span></button><span class="arrow">→</span><button type="button" class="step" id="st-search" data-k="search" aria-pressed="false"><span class="en">Semantic search</span><span class="pt">Busca semântica</span></button><span class="arrow">→</span><button type="button" class="step" id="st-prompt" data-k="prompt" aria-pressed="false"><span class="en">Prompt + context</span><span class="pt">Prompt + contexto</span></button><span class="arrow">→</span><button type="button" class="step llm" id="st-llm" data-k="llm" aria-pressed="false"><span class="en">LLM</span><span class="pt">LLM</span></button><span class="arrow">→</span><button type="button" class="step" id="st-answer" data-k="answer" aria-pressed="false"><span class="en">Grounded answer</span><span class="pt">Resposta fundamentada</span></button></div>
+      <div class="explain" id="explain" aria-live="polite"></div>
+      <ul class="en">
+        <li>Node.js/Express API in layers, integrated with a Python/LangChain AI service, deployed on GCP Cloud Run.</li>
+        <li>Redis queues isolate LLM latency, so the API stays fast while the model works.</li>
+        <li>Retry, backoff and fallback for model failures; prompt and context limits to cut token cost.</li>
+        <li>Built end to end, from the ingestion pipeline to the React chat interface, and used daily by real users.</li>
+      </ul>
+      <ul class="pt">
+        <li>API Node.js/Express em camadas, integrada a um serviço de IA em Python/LangChain, publicada no GCP Cloud Run.</li>
+        <li>Filas no Redis isolam a latência do LLM, e a API continua rápida enquanto o modelo processa.</li>
+        <li>Retry, backoff e fallback para falhas do modelo; limites de prompt e contexto para reduzir o custo de tokens.</li>
+        <li>Construído de ponta a ponta, do pipeline de ingestão à interface de chat em React, e usado diariamente por usuários reais.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-exp">
+    <div class="shead"><h2 id="h-exp"><span class="en">Experience</span><span class="pt">Experiência</span></h2><span class="rule"></span></div>
+    <div class="filters" role="group" aria-label="Filter by technology">
+      <button type="button" class="chip" id="f-all" data-f="all" aria-pressed="true"><span class="en">All</span><span class="pt">Tudo</span></button>
+      <button type="button" class="chip" id="f-ai" data-f="ai"><span class="en">AI</span><span class="pt">IA</span></button>
+      <button type="button" class="chip" id="f-python" data-f="python">Python</button>
+      <button type="button" class="chip" id="f-java" data-f="java">Java</button>
+      <button type="button" class="chip" id="f-dotnet" data-f="dotnet">.NET</button>
+      <button type="button" class="chip" id="f-node" data-f="node">Node.js</button>
+      <button type="button" class="chip" id="f-front" data-f="front">Frontend</button>
+      <button type="button" class="chip" id="f-cloud" data-f="cloud">Cloud</button>
+      <button type="button" class="chip" id="f-cpp" data-f="cpp">C++</button>
+    </div>
+
+    <article class="job" data-f="ai python node cloud">
+      <div class="when">Jun 2026 – Nov 2026<br><span class="en">Remote</span><span class="pt">Remoto</span></div>
+      <div>
+        <h3>Software Engineer · <span class="co">Fuppi</span></h3>
+        <p class="ctx en">Early-stage AI startup building a sales copilot for manufacturers and distributors.</p>
+        <p class="ctx pt">Startup de IA com copiloto de vendas para indústrias e distribuidores.</p>
+        <ul class="en">
+          <li>Built AI agents with Google Agent Development Kit (ADK), orchestrating agents and tools over commercial data and third-party systems.</li>
+          <li>Worked on generative AI pipelines, Machine Learning and RAG behind the copilot's recommendations.</li>
+          <li>Designed REST APIs and third-party integrations that automated manual commercial workflows.</li>
+          <li>Wrote PRDs and RFCs, turned loosely defined requests into technical tasks, and owned critical production support.</li>
+        </ul>
+        <ul class="pt">
+          <li>Desenvolvi agentes de IA com Google Agent Development Kit (ADK), orquestrando agentes e ferramentas sobre dados comerciais e sistemas de terceiros.</li>
+          <li>Atuei em pipelines de IA generativa, Machine Learning e RAG por trás das recomendações do copiloto.</li>
+          <li>Projetei APIs REST e integrações com terceiros que automatizaram fluxos comerciais manuais.</li>
+          <li>Escrevi PRDs e RFCs, transformei demandas pouco definidas em tarefas técnicas e cuidei da sustentação crítica em produção.</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">asyncio</span><span class="tag">Google ADK</span><span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">AWS</span><span class="tag">Docker</span></div>
+      </div>
+    </article>
+
+    <article class="job" data-f="dotnet python front cloud">
+      <div class="when">Jan 2026 – May 2026<br><span class="en">Remote</span><span class="pt">Remoto</span></div>
+      <div>
+        <h3>Software Engineer · <span class="co">OF Hunter (Phishing Plus)</span></h3>
+        <p class="ctx en">B2B SaaS platform for security risk management.</p>
+        <p class="ctx pt">Plataforma SaaS B2B de gestão de riscos de segurança.</p>
+        <ul class="en">
+          <li>Full stack development with C# / .NET Core and Python (Django), Next.js/React and Blazor, on SQL Server and Microsoft Azure.</li>
+          <li>Implemented role-based access control in a multi-tenant environment to protect sensitive data.</li>
+          <li>Built dashboards showing risk and security maturity by business unit; found the root cause of a critical Azure email failure that was blocking QA.</li>
+        </ul>
+        <ul class="pt">
+          <li>Desenvolvimento full stack com C# / .NET Core e Python (Django), Next.js/React e Blazor, sobre SQL Server e Microsoft Azure.</li>
+          <li>Implementei controle de acesso por papéis (RBAC) em ambiente multi-tenant para proteger dados sensíveis.</li>
+          <li>Criei dashboards de risco e maturidade de segurança por unidade de negócio; encontrei a causa raiz de uma falha crítica de e-mail no Azure que bloqueava o QA.</li>
+        </ul>
+        <div class="tags"><span class="tag">C# / .NET Core</span><span class="tag">Django</span><span class="tag">React</span><span class="tag">Blazor</span><span class="tag">SQL Server</span><span class="tag">Azure</span></div>
+      </div>
+    </article>
+
+    <article class="job" data-f="java node front cloud cpp">
+      <div class="when">Jan 2024 – Dec 2025<br><span class="en">Remote · 2 years</span><span class="pt">Remoto · 2 anos</span></div>
+      <div>
+        <h3>Software Engineer · <span class="co">WeDevUp</span></h3>
+        <p class="ctx en">Full stack products for clients and real-time cryptocurrency management.</p>
+        <p class="ctx pt">Produtos full stack para clientes e gestão de criptoativos em tempo real.</p>
+        <ul class="en">
+          <li>Built backend services and REST APIs with Java and Spring Boot, Node.js, Ruby on Rails and C++.</li>
+          <li>Built client-facing frontends with React, Next.js and Angular.</li>
+          <li>Designed PostgreSQL and MongoDB schemas and optimized queries.</li>
+          <li>Deployed on GCP (Cloud Run, Cloud Storage) with Docker and CI/CD pipelines.</li>
+        </ul>
+        <ul class="pt">
+          <li>Desenvolvi serviços backend e APIs REST com Java e Spring Boot, Node.js, Ruby on Rails e C++.</li>
+          <li>Desenvolvi frontends de sites para clientes com React, Next.js e Angular.</li>
+          <li>Modelei schemas e otimizei queries em PostgreSQL e MongoDB.</li>
+          <li>Deploy no GCP (Cloud Run, Cloud Storage) com Docker e pipelines de CI/CD.</li>
+        </ul>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Angular</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">GCP</span></div>
+      </div>
+    </article>
+
+    <article class="job" data-f="ai python node front dotnet cloud cpp">
+      <div class="when">Jan 2022 – Aug 2023<br><span class="en">Remote · 1 yr 8 mo</span><span class="pt">Remoto · 1 ano e 8 meses</span></div>
+      <div>
+        <h3>Software Engineer · <span class="co">Konecty</span></h3>
+        <p class="ctx en">Open-source CRM and workflow platform, plus the company's first AI assistant.</p>
+        <p class="ctx pt">Plataforma open-source de CRM e workflows, e o primeiro assistente de IA da empresa.</p>
+        <ul class="en">
+          <li>Architected and shipped the production RAG assistant described above.</li>
+          <li>Deployed AI services on GCP with Cloud Run, Cloud Storage and Pub/Sub, using Docker multi-stage builds.</li>
+          <li>Built CRM features and integrations with Next.js, Angular, Node.js, C#, C++, MongoDB and Python.</li>
+        </ul>
+        <ul class="pt">
+          <li>Arquitetei e coloquei em produção o assistente com RAG descrito acima.</li>
+          <li>Publiquei os serviços de IA no GCP com Cloud Run, Cloud Storage e Pub/Sub, usando Docker multi-stage.</li>
+          <li>Desenvolvi funcionalidades e integrações do CRM com Next.js, Angular, Node.js, C#, C++, MongoDB e Python.</li>
+        </ul>
+        <div class="tags"><span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">Node.js</span><span class="tag">Redis</span><span class="tag">MongoDB</span><span class="tag">GCP</span></div>
+      </div>
+    </article>
+
+    <article class="job" data-f="java python cpp cloud">
+      <div class="when">May 2020 – Apr 2022<br><span class="en">Hybrid · 2 years</span><span class="pt">Híbrido · 2 anos</span></div>
+      <div>
+        <h3>Software Engineer · <span class="co">M3 Lending</span></h3>
+        <p class="ctx en">Financial lending platform: loan origination and credit processing.</p>
+        <p class="ctx pt">Plataforma financeira de empréstimos: originação e processamento de crédito.</p>
+        <ul class="en">
+          <li>Built Java, Python, C and C++ backend services for credit processing and customer data.</li>
+          <li>Containerized services with Docker and built automated chatbots on AWS that replaced manual workflows.</li>
+        </ul>
+        <ul class="pt">
+          <li>Desenvolvi serviços backend em Java, Python, C e C++ para processamento de crédito e dados de clientes.</li>
+          <li>Conteinerizei serviços com Docker e criei chatbots automatizados na AWS que substituíram fluxos manuais.</li>
+        </ul>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">C++</span><span class="tag">AWS</span><span class="tag">Docker</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="h-skills">
+    <div class="shead"><h2 id="h-skills"><span class="en">Skills</span><span class="pt">Competências</span></h2><span class="rule"></span></div>
+    <div class="skills">
+      <div class="sk"><h3><span class="en">AI agents &amp; LLMs</span><span class="pt">Agentes de IA e LLMs</span></h3><p>Google ADK, agent orchestration, tool calling, RAG, embeddings, semantic search, prompt engineering, LangChain, Machine Learning</p></div>
+      <div class="sk"><h3>Backend</h3><p>Python (FastAPI, asyncio, Django), Java (Spring Boot), C# / .NET Core, Node.js / TypeScript, C++, REST APIs, microservices</p></div>
+      <div class="sk"><h3>Frontend</h3><p>React, Next.js, Angular, TypeScript, React Native, Blazor</p></div>
+      <div class="sk"><h3>Cloud &amp; DevOps</h3><p>GCP (Cloud Run, Pub/Sub, Cloud Storage), Azure, AWS (Lambda, S3, SQS), Docker multi-stage, GitHub Actions, GitLab CI, Azure DevOps</p></div>
+      <div class="sk"><h3><span class="en">Data &amp; messaging</span><span class="pt">Dados e mensageria</span></h3><p>PostgreSQL, SQL Server / Azure SQL, MySQL, MongoDB, Redis, Pub/Sub, SQS, Bull</p></div>
+      <div class="sk"><h3><span class="en">How I work</span><span class="pt">Como trabalho</span></h3><p class="en">PRDs and RFCs before code, end-to-end ownership, code review, automated testing, root cause analysis, AI-assisted development (Copilot, Cursor, Claude Code)</p><p class="pt">PRDs e RFCs antes do código, ownership de ponta a ponta, code review, testes automatizados, análise de causa raiz, desenvolvimento assistido por IA (Copilot, Cursor, Claude Code)</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-edu">
+    <div class="shead"><h2 id="h-edu"><span class="en">Education &amp; languages</span><span class="pt">Formação e idiomas</span></h2><span class="rule"></span></div>
+    <div class="two">
+      <div class="sk"><h3><span class="en">B.Sc. in Software Engineering</span><span class="pt">Bacharelado em Engenharia de Software</span></h3><p>PUC Minas · 2022 – 2025</p></div>
+      <div class="sk"><h3><span class="en">Languages</span><span class="pt">Idiomas</span></h3><p class="en">Portuguese (native) · English (advanced) · Spanish (intermediate)</p><p class="pt">Português (nativo) · Inglês (avançado) · Espanhol (intermediário)</p></div>
+    </div>
+  </section>
+
+  <footer><span class="en">Open to full-time, contractor (PJ) and international roles · Remote or hybrid in Belo Horizonte</span><span class="pt">Aberto a CLT, PJ e vagas internacionais · Remoto ou híbrido em Belo Horizonte</span></footer>
+</div>
+</div>
+
+<script>
+(function(){
+  var app=document.getElementById('app');
+  function setLang(l){
+    app.setAttribute('data-lang',l);
+    document.documentElement.lang = l==='pt' ? 'pt-BR' : 'en';
+    document.getElementById('btn-en').setAttribute('aria-pressed', l==='en');
+    document.getElementById('btn-pt').setAttribute('aria-pressed', l==='pt');
+    try{localStorage.setItem('mm-lang',l)}catch(e){}
+    if(typeof renderStep==='function') renderStep();
+  }
+  var initial='en';
+  if(location.hash==='#pt') initial='pt';
+  else { try{var s=localStorage.getItem('mm-lang'); if(s==='pt'||s==='en') initial=s;}catch(e){} }
+
+  // theme
+  var themeBtn=document.getElementById('btn-theme');
+  function curDark(){var t=document.documentElement.getAttribute('data-theme'); if(t) return t==='dark'; return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;}
+  themeBtn.addEventListener('click',function(){var d=!curDark(); document.documentElement.setAttribute('data-theme', d?'dark':'light'); try{localStorage.setItem('mm-theme', d?'dark':'light')}catch(e){}});
+  try{var th=localStorage.getItem('mm-theme'); if(th==='dark'||th==='light') document.documentElement.setAttribute('data-theme',th);}catch(e){}
+
+  // rotating stack
+  var words=["Python & FastAPI","AI agents & RAG","Java & Spring Boot","C# & .NET","React & Angular","GCP, Azure & AWS"];
+  var rot=document.getElementById('rot'), wi=0;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce) setInterval(function(){wi=(wi+1)%words.length; rot.textContent=words[wi]; rot.classList.remove('swap'); void rot.offsetWidth; rot.classList.add('swap');},2200);
+
+  // pipeline explainer
+  var STEPS={"documents": {"en": ["Documents", "Documents from the platform are ingested and cleaned."], "pt": ["Documentos", "Os documentos da plataforma são ingeridos e limpos."]}, "chunking": {"en": ["Chunking", "Text is split into overlapping chunks, so no context is lost at the borders."], "pt": ["Chunking", "O texto é dividido em trechos com sobreposição, para não perder contexto nas bordas."]}, "embeddings": {"en": ["Embeddings", "Each chunk becomes a vector that represents its meaning."], "pt": ["Embeddings", "Cada trecho vira um vetor que representa o seu significado."]}, "search": {"en": ["Semantic search", "The question is embedded and the most similar chunks are retrieved."], "pt": ["Busca semântica", "A pergunta vira um vetor e os trechos mais parecidos são recuperados."]}, "prompt": {"en": ["Prompt + context", "Retrieved chunks go into a focused prompt with clear instructions, keeping tokens low."], "pt": ["Prompt + contexto", "Os trechos entram num prompt enxuto com instruções claras, mantendo poucos tokens."]}, "llm": {"en": ["LLM", "The model runs behind a Redis queue, with retry, backoff and fallback."], "pt": ["LLM", "O modelo roda atrás de uma fila no Redis, com retry, backoff e fallback."]}, "answer": {"en": ["Grounded answer", "The answer is based on company data, not on what the model remembers. If nothing relevant is found, it says so."], "pt": ["Resposta fundamentada", "A resposta se baseia nos dados da empresa, não na memória do modelo. Se nada relevante for encontrado, ele avisa."]}}, curStep='documents', explain=document.getElementById('explain');
+  function renderStep(){var d=STEPS[curStep][app.dataset.lang||'en']; explain.innerHTML='<b></b><span></span>'; explain.firstChild.textContent=d[0]; explain.lastChild.textContent=d[1];
+    document.querySelectorAll('.pipe .step').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.k===curStep)});}
+  document.querySelectorAll('.pipe .step').forEach(function(b){b.addEventListener('click',function(){curStep=b.dataset.k; renderStep();})});
+  renderStep();
+
+  // experience filter
+  var chips=document.querySelectorAll('.chip'), jobs=document.querySelectorAll('.job');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var f=c.dataset.f; chips.forEach(function(x){x.setAttribute('aria-pressed', x===c)});
+    jobs.forEach(function(j){ j.classList.toggle('dim', f!=='all' && j.dataset.f.split(' ').indexOf(f)<0); });
+  })});
+  setLang(initial);
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
+  window.addEventListener('hashchange',function(){ if(location.hash==='#pt') setLang('pt'); else if(location.hash==='#en') setLang('en'); });
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var el=document.getElementById(btn.dataset.copy), txt=el.textContent.trim();
+      var done=function(){var o=btn.innerHTML; btn.textContent= app.dataset.lang==='pt'?'Copiado':'Copied'; setTimeout(function(){btn.innerHTML=o},1500)};
+      var fallback=function(){var r=document.createRange(); r.selectNodeContents(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback)} else fallback();
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
